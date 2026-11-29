@@ -1,0 +1,46 @@
+# CHANGELOG – SpeedPrint Live
+
+Es gibt **kein Git** (gemessen) und keine Versionsgeschichte: `package.json` steht auf `0.1.0`, es gab nie eine zweite Version. Die Übersicht stützt sich auf Dateizeiten (Windows, lokale Uhr), die Patch-Skripte in `tools/patches/` (`p4`–`p13a`) und die Arbeitssitzungen. Daten sind Dateizeiten und können von echten Arbeitstagen abweichen. Neueste zuerst.
+
+## Aktueller Zustand (Startpunkt)
+- Version: `0.1.0` (`package.json`).
+- Letzter Stand der Dateien: 2026-11-23 (`src/game.js`, `main.js`, `lib/*`, `tests/main.test.js`); Dokumentation: 2026-11-29.
+- Letzter Commit: **keiner** (kein Git).
+- Teststand (2026-11-29, gemessen): `npm test` 16 bestanden, 0 fehlgeschlagen; `npm run bundle` Ergebnis identisch mit `game.bundle.js` (1.550.256 Byte); Syntaxprüfung mit `node --check` ohne Fehler. Warteschlangentest `tools/gametest.js`: 11 Prüfungen am 2026-11-23 bestanden (heute nicht erneut).
+- Exe: `dist\SpeedPrintLive-win32-x64\SpeedPrintLive.exe`, am 2026-11-23 gebaut; `app.asar` war mit dem Quellstand bytegleich (damals geprüft). Echte TikTok-Verbindung und Bedienung der Einstellungsoberfläche per Hand: nicht geprüft.
+
+## 2026-11-23 – Prüfbericht-Reparaturen (Patch `p13a.py`, `lib/`, `tests/`)
+Grundlage: `SpeedPrint-Live-Claude-Code.md` (acht Befunde).
+- Chat-Druck bleibt, wenn eine weitere Rose keinen neuen Druck auslöst; Ersetzen erst nach dem Einreihen (`onGift`).
+- Zuschauer „belegt“ während Bildabruf, Warteschlange und Druck (`preparing`, `current`, `isBusy`).
+- Verbindungsversuche mit Nummer; abgebrochene Versuche werden geschlossen (`lib/chat.js`).
+- Stream-Kennung `sid` an Ereignissen; Buchung im Ursprungsstream; Streamwechsel verwirft Chat-Drucke, Geschenke bleiben (`startNewStream`).
+- Alle JSON-Dateien atomar mit `.bak` und `.corrupt-…` (`lib/store.js`); `main.js` nutzt sie für `config.json`, `frames.json`, `seen.json`, Statistik.
+- Echte Sitzung wird bei erfolgreicher Verbindung gespeichert; Statistik-Anzeige ersetzt den gespeicherten Eintrag der laufenden Sitzung; „gesehen“ in zwei Schritten (`seen:first`/`seen:mark`) mit begrenztem Schreibabstand und Sicherung beim Beenden.
+- Neu: `lib/store.js`, `lib/stats.js`, `lib/chat.js`, `lib/seen.js`, `tests/main.test.js` (16 Tests), `tools/gametest.js`, `package-lock.json`, Skript `npm test`, Umgebungsvariable `SP_USERDATA`, Debug-Hilfen `__sp.q`, `__sp.hold`, `__sp.startNewStream`.
+- Exe neu gebaut.
+
+## 2026-11-17 (später Vormittag) – Papierlücke, Rahmen (Patches `p12a.py`, `p12b.py`)
+- Papierstreifen endlos: Pfad 9 Einheiten hinter der Front, fünfter leerer Slot; keine Lücke und kein „Aufpoppen“ beim Vorschub.
+- Kabel am Druckkopf entfernt, Arbeitslampe größer und heller.
+- Eigene Rahmen: Schalter „Eigene Rahmen drucken“, Namensoption, Liste mit Haken, Editor mit Kreis-Ausschnitt und Druckgröße (`layoutFrame`, IPC `frames:*`, `userData\frames`).
+
+## 2026-11-17 (Vormittag) – Gesamtbild, Metall-Look, Collage, eigene Bilder (Patches `p11a`–`p11d`)
+- Stempel erscheinen erst beim Aufschlag (Position 0.5 im Schritt, `stepEvent`); Ornamente druckt der Kopf (`stepPop` = Raster).
+- Gesamtbild per Kamera verschiebbar/zoombar („Gesamtbild“-Regler, in Presets gespeichert); Messingrahmen des Schachts geschlossen.
+- Metall-Optik (Chrom, gebürstetes Alu), realistischerer Druckkopf mit Lampe.
+- Optionale Collage-Anordnung (`collageCells`, `layoutTilted`), eigene Test-Profilbilder (`own:*`).
+
+## 2026-11-17 (Nacht bis Vormittag) – Besucher, Fehler, Schacht (Patches `p10a`–`p10d`)
+- Besucher auf Katze, UFO, Schmetterling reduziert; Druckerfehler und Tintenauffüllen schaltbar; Kopf-Stempel entfernt, nur rechte Stempeleinheit; Kamin durch Schacht-Ansicht ersetzbar; Papierkurve (`BEND_R`).
+- Reparatur: Muster ohne Druckkopf (Zeitbild), Stempeleinheit „pompöser“ (Lack/Gold, Zahnrad, Feder).
+
+## 2026-11-17 (Nacht, ca. 00:00–03:00) – Grundspiel (Patches `p4`–`p9`, Module `deluxe`, `audio`, `layout`, `hud`)
+- Dateizeiten: `src/clock.js` 2026-11-16 23:55, `game.html` 23:56, `README.md` 00:19 (2026-11-17); `tools/cdp.js`, `restart.sh`, `variants.js` 00:09–00:17.
+- Sechs Druckköpfe, fünf Reihenfolgen, Deluxe-Seiten (zehn Designs), Tinte, Papierstau, Feuer, Ton, frei verschiebbare Einblendungen, Presets, Prüfskripte (`tools/tour.js`, `tools/sheet.py`).
+- Genauer Verlauf: **nicht rekonstruierbar** (keine Historie).
+
+## Lücken und Hinweise
+- Es gibt keine Versionsnummern außer `0.1.0`.
+- Vor dem 2026-11-16 23:55 gibt es keine Spuren (Projektordner älteren Datums sind andere Apps).
+- Ob die World-Rise-Einstellungen beim ersten Start übernommen wurden (`importOldConfig`), ist nicht festgehalten.
