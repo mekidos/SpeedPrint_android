@@ -5,7 +5,7 @@ Bis 2026-11-29 gab es **kein Git** (gemessen), seit dem Tag gibt es eines. Eine 
 ## Aktueller Zustand (Startpunkt)
 - Version: `0.1.0` (`package.json`).
 - Letzter Stand der Dateien: 2026-11-23 (`src/game.js`, `main.js`, `lib/*`, `tests/main.test.js`); Dokumentation: 2026-11-29.
-- Letzter Commit: `fed3cc3` „MIT-Lizenz ergänzt“ (2026-11-29), Branch `main`, auf GitHub gepusht: https://github.com/mekidos/SpeedPrint_android (öffentlich). Davor `abe1d65` (erster Commit).
+- Letzter Commit beim Schreiben dieser Zeile: `170a783` „Doku: Repository, Lizenz und Git-Hinweise ergänzt“ (2026-11-29), Branch `main`, auf GitHub gepusht: https://github.com/mekidos/SpeedPrint_android (öffentlich). Davor `fed3cc3` (MIT-Lizenz) und `abe1d65` (erster Commit). Neuere Commits: `git log`.
 - Teststand (2026-11-29, gemessen): `npm test` 16 bestanden, 0 fehlgeschlagen; `npm run bundle` Ergebnis identisch mit `game.bundle.js` (1.550.256 Byte); Syntaxprüfung mit `node --check` ohne Fehler. Warteschlangentest `tools/gametest.js`: 11 Prüfungen am 2026-11-23 bestanden (heute nicht erneut).
 - Exe: `dist\SpeedPrintLive-win32-x64\SpeedPrintLive.exe`, am 2026-11-23 gebaut; `app.asar` war mit dem Quellstand bytegleich (damals geprüft). Echte TikTok-Verbindung und Bedienung der Einstellungsoberfläche per Hand: nicht geprüft.
 
@@ -13,6 +13,7 @@ Bis 2026-11-29 gab es **kein Git** (gemessen), seit dem Tag gibt es eines. Eine 
 - Neue Dokumente: `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `RUNBOOK.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md`. Programmcode unverändert.
 - `git init`, `.gitignore` (`node_modules`, `dist`, `stats`, `preview`, `*.tmp`, `*.corrupt-*`), erster Commit `abe1d65` (63 Dateien). Autor auf `mekidos <mekidos@users.noreply.github.com>` gesetzt, damit keine private E-Mail im Verlauf steht.
 - Öffentliches GitHub-Repository `mekidos/SpeedPrint_android` angelegt (`gh repo create`), `main` gepusht.
+- Commit `170a783`: Dokumente um Repository-, Lizenz- und Git-Hinweise ergänzt.
 - `LICENSE` (MIT, Copyright 2026 mekidos) ergänzt, Commit `fed3cc3`, gepusht; `KNOWN_ISSUES.md` Punkt V3 als erledigt markiert.
 
 ## 2026-11-23 – Prüfbericht-Reparaturen (Patch `p13a.py`, `lib/`, `tests/`)

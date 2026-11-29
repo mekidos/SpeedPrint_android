@@ -20,7 +20,7 @@ Eine Person (der Nutzer), die das Spiel in einem TikTok LIVE zeigt (gelesen: `RE
 
 ## Repository und Lizenz
 - GitHub: https://github.com/mekidos/SpeedPrint_android (**öffentlich**, Branch `main`, Remote `origin`, angelegt am 2026-11-29 mit `gh repo create`). Das Git-Repository liegt im Ordner `speedprint` (nicht im übergeordneten Ordner).
-- Commits: `abe1d65` (Stand mit Dokumentation), `fed3cc3` (MIT-Lizenz). Autor der Commits: `mekidos <mekidos@users.noreply.github.com>` (GitHub-Noreply-Adresse; keine private E-Mail im Verlauf).
+- Commits (Stand beim Schreiben): `abe1d65` (Stand mit Dokumentation), `fed3cc3` (MIT-Lizenz), `170a783` (Doku-Ergänzung); neuere siehe `git log`. Autor der Commits: `mekidos <mekidos@users.noreply.github.com>` (GitHub-Noreply-Adresse; keine private E-Mail im Verlauf).
 - Lizenz: MIT, Datei `LICENSE` (Copyright 2026 mekidos).
 - Nicht im Repository (`.gitignore`): `node_modules/`, `dist/`, `stats/`, `preview/`, `*.tmp`, `*.corrupt-*`. `game.bundle.js` ist eingecheckt.
 - Öffentlich bedeutet: Der Code ist für alle lesbar. Es stehen keine Schlüssel, Passwörter oder Benutzerpfade im Repository (geprüft mit `git grep` am 2026-11-29).
