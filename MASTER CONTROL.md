@@ -1,0 +1,67 @@
+# MASTER CONTROL – Logbuch für Claude Code, Codex und Qwen
+
+Projekt: SpeedPrint Live (Windows-App, Electron + Three.js). Repository: https://github.com/mekidos/SpeedPrint_android (öffentlich, Branch `main`).
+Drei KI-Agenten arbeiten abwechselnd an diesem Programm. Diese Datei ist das gemeinsame Logbuch: Wer etwas ändert, schreibt es hier auf. Das stabile Wissen steht in `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `RUNBOOK.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`. Die Wahrheit über den Code ist immer `git log`; diese Datei ist die Erklärung dazu.
+
+**In dieser Datei dürfen keine Zugangsdaten, Schlüssel oder privaten Daten stehen (das Repository ist öffentlich).**
+
+## Regeln für alle drei Agenten
+
+1. **Vor der Arbeit**
+   - Im Projektordner `git pull`, `git log -5 --oneline`, `git status`.
+   - Diese Datei ganz lesen, danach `HANDOFF.md` (Übergabe, falls vorhanden), den neuesten Abschnitt in `CHANGELOG.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `KNOWN_ISSUES.md`.
+   - `git status` zeigt auch **nicht eingecheckte Änderungen eines anderen Agenten**. Nicht überschreiben, nicht zurücksetzen. Dateien, die schon existieren, vor dem Schreiben lesen.
+   - Steht unten bei „Aktiv“ ein anderer Agent, nicht weiterarbeiten, sondern den Nutzer fragen.
+   - Eigene Zeile bei „Aktiv“ eintragen: `Aktiv: <agent> seit <Datum Uhrzeit>`.
+2. **Während der Arbeit**
+   - Nur ändern, was der Nutzer verlangt. Andere Fehler gehören in `KNOWN_ISSUES.md`, nicht in den Code.
+   - `..\chatflap\` und `..\worldrise\` nie anfassen.
+   - Fenstertitel „SpeedPrint Live Game“ und „SpeedPrint Live Settings“ nie ändern.
+   - Spiel-Texte Englisch, Einstellungsfenster Deutsch.
+   - Erzeugte Dateien nie von Hand ändern oder mischen: `game.bundle.js` (`npm run bundle`) und `control.html` (aus `tools/control_body.html`, siehe `RUNBOOK.md`). Bei Konflikten neu erzeugen.
+   - Dateien nur über `lib/store.js` schreiben; Tests nie mit den echten Nutzerdaten (Umgebungsvariable `SP_USERDATA`, siehe `RUNBOOK.md`).
+3. **Nach der Arbeit (Pflicht)**
+   - `npm test` ausführen, Ergebnis ehrlich eintragen, auch bei Fehlern.
+   - Unten oben im Abschnitt „Einträge“ einen **neuen** Eintrag anlegen. Alte Einträge nie bearbeiten oder löschen.
+   - `HANDOFF.md` (Übergabe) und den Abschnitt in `CHANGELOG.md` mit aktualisieren, wenn gebaut oder das Programm geändert wurde.
+   - „Aktiv“-Zeile entfernen.
+   - Passen Dokumentationsdateien durch die Änderung nicht mehr, anpassen.
+   - Commit und Push nur auf ausdrückliche Anweisung des Nutzers. Commit-Text beginnt mit `[claude]`, `[codex]` oder `[qwen]`. Autor: `mekidos <mekidos@users.noreply.github.com>`. Commit-Text endet mit der Attributionszeile des jeweiligen Werkzeugs, falls es eine verlangt.
+   - Der Nutzer entscheidet, wann gebaut wird (Codewort „Bau“): vorher nichts einbauen, bauen oder committen.
+
+## Vorlage für einen Eintrag
+
+```
+## <Datum Uhrzeit> – <claude | codex | qwen>
+- Was geändert: ...
+- Dateien: ...
+- Getestet: ... (was ausgeführt wurde, Ergebnis; was NICHT geprüft wurde)
+- Offen / Hinweis für den Nächsten: ...
+- Commit: <Hash oder „nicht committet“>
+```
+
+## Aktiv
+
+Niemand.
+
+## Einträge (neueste oben)
+
+## 2026-11-29 – claude (Korrektur)
+- Was geändert: Beim Anlegen dieser Datei, von `CLAUDE.md` und `AGENTS.md` habe ich **bereits vorhandene Dateien von Codex versehentlich überschrieben** (sie lagen nicht in Git, der alte Wortlaut ist weg). Wiederhergestellt aus `HANDOFF.md`/`CHANGELOG.md`: Pflicht, Übergabe und Changelog zu lesen und nach Änderungen/Builds zu aktualisieren; Codewort „Bau“; Commit/Push nur auf ausdrückliche Anweisung. Ob in der alten `MASTER CONTROL.md` weitere Einträge standen, ist unbekannt.
+- Dateien: `MASTER CONTROL.md`, `CLAUDE.md`, `AGENTS.md`.
+- Getestet: nichts am Programm geändert. Nicht committet wurden die nicht eingecheckten Änderungen von Codex (`control.js`, `control.html`, `tools/patches/mkctl.py`, `tools/control_head.html`, `settings-layout.js`, `settings-layout.css`, `HANDOFF.md`, `CHANGELOG.md`, `RUNBOOK.md`).
+- Offen / Hinweis für den Nächsten: Codex bitte prüfen, ob in der überschriebenen Fassung etwas fehlt, und es unten als eigenen Eintrag ergänzen. Es lief gleichzeitig ein zweiter Agent im Ordner: künftig nur nacheinander arbeiten (Zeile „Aktiv“).
+- Commit: siehe `git log`.
+
+## 2026-11-29 – codex (rekonstruiert aus `HANDOFF.md` und `CHANGELOG.md`, nicht von Codex selbst hier eingetragen)
+- Was geändert: Einstellungsfenster mit Tabs und Blöcken (Standardtabs Start, Test und Bots, Ton und Video, Ansicht; neue Tabs, Umbenennen, Blöcke ziehen, auf-/zuklappen, Breite/Höhe/Textgröße). Neu: `settings-layout.js`, `settings-layout.css`, `tools/control_head.html`; `control.js`, `tools/control_body.html`, `tools/patches/mkctl.py` angepasst (`control.html` wird jetzt ohne World Rise erzeugt); Konfiguration `settingsWorkspace`; `RUNBOOK.md` angepasst. `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md` eingerichtet.
+- Getestet (laut Codex): `npm test` 16 bestanden; Tab-/Verschiebetest mit eigenem `SP_USERDATA` und mit gepacktem Programm. Offen laut Codex: vollständige Sicht- und Funktionsprüfung aller Einstellungen, echter TikTok-LIVE.
+- Hinweis: Neuer Build unter `dist/SpeedPrintLive-win32-x64/SpeedPrintLive.exe`, Vorversion unter `dist/SpeedPrintLive-backup-20261129-100309`. Zum Stand dieses Eintrags **nicht committet**.
+- Commit: nicht committet.
+
+## 2026-11-29 – claude
+- Was geändert: Einführung dieser Datei und der Hinweiszeilen in `CLAUDE.md`, `AGENTS.md`, `QWEN.md`. Davor am selben Tag: Dokumentation (`PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `RUNBOOK.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md`), Git-Repository angelegt, öffentliches GitHub-Repository `mekidos/SpeedPrint_android`, MIT-`LICENSE`. Programmcode wurde dabei nicht geändert.
+- Dateien: `MASTER CONTROL.md`, `CLAUDE.md`, `AGENTS.md`, `QWEN.md` (neu); `PROJECT_CONTEXT.md`, `CHANGELOG.md` (Verweis auf diese Datei).
+- Getestet: `npm test` am 2026-11-29: 16 bestanden, 0 fehlgeschlagen (vor dieser Änderung; Programmcode seither unverändert). Nicht geprüft: ob Codex und Qwen die Hinweiszeilen in `AGENTS.md`/`QWEN.md` tatsächlich beachten (hängt vom jeweiligen Werkzeug ab).
+- Offen / Hinweis für den Nächsten: Stand des Programms und frühere Änderungen stehen in `CHANGELOG.md` (letzte Programmänderungen am 2026-11-23: Reparaturen nach dem Prüfbericht, `lib/`, `tests/`). Offene Probleme: `KNOWN_ISSUES.md`. Die Einstellungsoberfläche und eine echte TikTok-Verbindung wurden nie von Hand geprüft.
+- Commit: siehe `git log` (Commit-Text beginnt mit `[claude]`).
