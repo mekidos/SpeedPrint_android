@@ -33,7 +33,7 @@ Backlog-Dateien im Projekt: keine vorhanden (gesucht: `*.md` im Projektstamm; nu
 |---|---|---|---|
 | V1 | `README.md` beschreibt „four small prints per page“ und nennt weder Rahmen, Collage, Tests, `lib/`, `SP_USERDATA` noch die Prüfskripte nach 2026-11-17; der Satz „sh tools/restart.sh“ erwähnt keinen Test. | `README.md` | gelesen |
 | V2 | Der Kopfkommentar von `src/game.js` nennt „four small prints per page“ und erwähnt weder Collage noch eigene Rahmen. | `src/game.js` (Zeilen 1–5) | gelesen |
-| V3 | `package.json` nennt Lizenz `MIT`, im Projektstamm liegt **keine** `LICENSE`-Datei (nur im Paket die von Electron). | `package.json`, Projektstamm | gemessen |
+| V3 | (erledigt am 2026-11-29) `package.json` nannte die Lizenz `MIT` ohne `LICENSE`-Datei; die Datei `LICENSE` (MIT, 2026, mekidos) wurde ergänzt. | `LICENSE` | gemessen |
 
 ## Fragile Stellen
 | ID | Befund | Ort | Sicherheit |
