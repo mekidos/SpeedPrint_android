@@ -18,6 +18,15 @@ SpeedPrint Live ist ein Windows-Desktop-Spiel (Electron + Three.js) für TikTok 
 ## Zielgruppe
 Eine Person (der Nutzer), die das Spiel in einem TikTok LIVE zeigt (gelesen: `README.md`, Fensterformat 9:16 in `main.js`).
 
+## Repository und Lizenz
+- GitHub: https://github.com/mekidos/SpeedPrint_android (**öffentlich**, Branch `main`, Remote `origin`, angelegt am 2026-11-29 mit `gh repo create`). Das Git-Repository liegt im Ordner `speedprint` (nicht im übergeordneten Ordner).
+- Commits: `abe1d65` (Stand mit Dokumentation), `fed3cc3` (MIT-Lizenz). Autor der Commits: `mekidos <mekidos@users.noreply.github.com>` (GitHub-Noreply-Adresse; keine private E-Mail im Verlauf).
+- Lizenz: MIT, Datei `LICENSE` (Copyright 2026 mekidos).
+- Nicht im Repository (`.gitignore`): `node_modules/`, `dist/`, `stats/`, `preview/`, `*.tmp`, `*.corrupt-*`. `game.bundle.js` ist eingecheckt.
+- Öffentlich bedeutet: Der Code ist für alle lesbar. Es stehen keine Schlüssel, Passwörter oder Benutzerpfade im Repository (geprüft mit `git grep` am 2026-11-29).
+- Der Repository-Name enthält „android“, die App ist aber die Windows-Desktop-App (OFFEN: Absicht des Namens).
+- Projektregel des Nutzers: Commit/Push nur auf ausdrückliche Anweisung.
+
 ## Tech-Stack
 | Bereich | Technik | Beleg |
 |---|---|---|
@@ -79,6 +88,6 @@ Fenstertitel **dürfen nie geändert werden**: „SpeedPrint Live Game“ (TikTo
 - Statistikdateien (`stats\YYYY-MM-DD.json`): Format wird von `lib/stats.js` gelesen und geschrieben.
 
 ## Am häufigsten geänderte Bereiche
-Es gibt **kein Git** im Projekt (gemessen: `git rev-parse` meldet „not a git repository“). Die Angabe stützt sich auf Dateizeiten und `tools/patches/`:
+Vor dem 2026-11-29 gab es **kein Git** (gemessen). Die Historie davor stützt sich auf Dateizeiten und `tools/patches/`. Seit 2026-11-29 gibt es ein Git-Repository mit zwei Commits (siehe Abschnitt „Repository und Lizenz“); echte Änderungshäufigkeit lässt sich erst mit künftigen Commits belegen.
 - `src/scene.js`, `src/printart.js`, `src/game.js`, `control.js`, `tools/control_body.html` (Patches p4–p13a ändern sie immer wieder).
 - Zuletzt geändert: `lib/*`, `main.js`, `preload.js`, `control.js`, `src/game.js`, `tests/` (2026-11-23).

@@ -1,7 +1,7 @@
 # KNOWN_ISSUES – SpeedPrint Live
 
 Stand: 2026-11-29. Nur dokumentiert, **nicht behoben**. Sicherheit: **gemessen** = ausgeführt/beobachtet, **gelesen** = aus dem Code gelesen (nicht ausgelöst), **unbekannt** = nicht prüfbar.
-Backlog-Dateien im Projekt: keine vorhanden (gesucht: `*.md` im Projektstamm; nur `README.md`). TODO/FIXME/XXX/HACK-Marker in `src/`, `lib/`, `main.js`, `control.js`, `preload.js`, `tests/`, `tools/`: **keine vorhanden** (gemessen mit `grep`).
+Repository: https://github.com/mekidos/SpeedPrint_android (öffentlich). Backlog-Dateien im Projekt: keine vorhanden (gesucht: `*.md` im Projektstamm; nur `README.md`). TODO/FIXME/XXX/HACK-Marker in `src/`, `lib/`, `main.js`, `control.js`, `preload.js`, `tests/`, `tools/`: **keine vorhanden** (gemessen mit `grep`).
 
 ## Bekannte Fehler und Auffälligkeiten
 | ID | Befund | Ort | Sicherheit |
@@ -26,6 +26,7 @@ Backlog-Dateien im Projekt: keine vorhanden (gesucht: `*.md` im Projektstamm; nu
 | T3 | `tools/patches/` (p4–p13a, `*.js`, `mkctl.py`): einmalige Änderungsskripte, bereits angewendet; Wiederholung bricht ab oder ist teilweise (Anker `assert count == 1`). `p12b.py` wurde nach einem Teilfehler per Hand zu Ende geführt (Zwischenskript gelöscht). | `tools/patches/` | gelesen; Teilfehler gemessen |
 | T4 | Wegwerf-Prüfskripte `tools/feedshot.js`, `tools/frametest.js` (setzen Testdateien/Zustände voraus). | `tools/` | gelesen |
 | T5 | `preview/` (119 Dateien) sind Screenshots der Entwicklung, nicht Teil des Pakets. | `preview/` | gemessen |
+| T7 | Das Repository heißt `SpeedPrint_android`, enthält aber die Windows-App (Namensabweichung). | GitHub-Name | gemessen |
 | T6 | `game.bundle.js` ist erzeugt und liegt im Projektstamm (Größe 1.550.256 Byte); sie kann veralten, wenn `src/` geändert und nicht neu gebündelt wird. | Projektstamm | gemessen |
 
 ## Veraltete Dokumentation
@@ -39,7 +40,7 @@ Backlog-Dateien im Projekt: keine vorhanden (gesucht: `*.md` im Projektstamm; nu
 | ID | Befund | Ort | Sicherheit |
 |---|---|---|---|
 | F1 | `control.html` ist erzeugt und hängt von `..\worldrise\control.html` ab. Wird dort etwas verändert oder verschoben, ändert sich das Aussehen oder `mkctl.py` bricht ab. Nur aus dem **übergeordneten** Ordner ausführbar. | `tools/patches/mkctl.py` | gemessen (Fehler im falschen Ordner), sonst gelesen |
-| F2 | Es gibt keine Git-Historie. Änderungen sind nur über Dateizeiten und `tools/patches/` rekonstruierbar; ein verlorener Ordner ist nicht wiederherstellbar. | Projekt | gemessen |
+| F2 | Die Historie **vor** 2026-11-29 ist nur über Dateizeiten und `tools/patches/` rekonstruierbar (kein Git davor). Seit 2026-11-29 gibt es Git, lokal und auf GitHub (öffentlich). | Projekt | gemessen |
 | F3 | Optionsnamen stehen an vier Stellen (siehe DECISIONS, Einschränkung 1); ein vergessener Eintrag fällt nicht auf (kein Test). | `src/game.js`, `tools/control_body.html`, `control.js` | gelesen |
 | F4 | Die Einzelinstanz-Sperre: eine übrig gebliebene `SpeedPrintLive.exe`/`electron.exe` lässt jeden weiteren Start sofort enden, ohne Meldung. | `main.js` | gemessen |
 | F5 | Statistikordner liegt im gepackten Betrieb **im Projektordner** (`…\speedprint\stats`, zwei Ebenen über dem Exe-Ordner). Wird die Exe woanders hin kopiert, liegt er entsprechend zwei Ebenen darüber, bei Schreibschutz im Ausweichordner. | `main.js: statsDir` | gelesen |

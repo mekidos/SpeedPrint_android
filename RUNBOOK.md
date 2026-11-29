@@ -6,7 +6,7 @@ Stand: 2026-11-29. Arbeitsordner für alle Befehle: `D:\.CODEX NEU APPS\Android 
 ## Voraussetzungen
 - Windows 11, Node.js v24.18.0 und npm 12.0.2 (gemessen). Andere Node-Versionen: nicht geprüft.
 - Python 3 nur für die alten Patch-Skripte und `tools/sheet.py` (nicht nötig für Bau und Test). Pillow wurde nur für ein Testbild benutzt.
-- Kein Git, kein Docker, kein Datenbank-Server.
+- Git (gemessen vorhanden) und die GitHub-Befehlszeile `gh` 2.97.0, angemeldet als `mekidos` (Schlüsselbund). Kein Docker, kein Datenbank-Server.
 - Für einen echten Stream: ein TikTok-Konto, das live ist (nicht geprüft, siehe KNOWN_ISSUES).
 
 ## Installation
@@ -104,3 +104,13 @@ Nicht zutreffend im Sinn eines Servers. Gleichwertig: den Ordner `dist\SpeedPrin
 ## Backup/Restore
 - `lib/store.js` legt bei jedem Schreiben eine Sicherung `<datei>.bak` an (nur wenn die alte Datei gültig war) und hält beschädigte Dateien als `<datei>.corrupt-<Zeit>`.
 - Von Hand sichern: `%APPDATA%\SpeedPrintLive\` (Einstellungen, Rahmen, eigene Bilder, gesehene Zuschauer) und den Ordner `stats\`.
+
+## Git und GitHub
+Repository: https://github.com/mekidos/SpeedPrint_android (öffentlich, Branch `main`, Remote `origin`). Alle Befehle im Ordner `speedprint`.
+```
+git status -sb
+git add <Dateien>
+git -c user.name=mekidos -c user.email=mekidos@users.noreply.github.com commit -m "<Text>"
+git push origin main
+```
+Geprüft am 2026-11-29: `git init`, Commit, `gh repo create SpeedPrint_android --public --source . --remote origin --push`, danach ein weiterer Commit und Push. Die Noreply-Adresse bewusst benutzen, damit keine private E-Mail in den öffentlichen Verlauf gelangt. `.gitignore` schließt `node_modules`, `dist`, `stats`, `preview`, `*.tmp`, `*.corrupt-*` aus. Git meldet LF/CRLF-Warnungen unter Windows (harmlos, gemessen). Commit und Push nur auf ausdrückliche Anweisung des Nutzers.

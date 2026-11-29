@@ -1,6 +1,6 @@
 # DECISIONS – SpeedPrint Live
 
-Stand: 2026-11-29. Es gibt kein Git; „belegt“ heißt: steht in einem Code-Kommentar, in `README.md`, in einem Test, in den Patch-Skripten oder wurde vom Nutzer in dieser Arbeit ausdrücklich verlangt. „Vermutet“ = Begründung nicht dokumentiert, nur erschlossen.
+Stand: 2026-11-29. Bis 2026-11-29 gab es kein Git (jetzt ja, siehe D30); „belegt“ heißt: steht in einem Code-Kommentar, in `README.md`, in einem Test, in den Patch-Skripten oder wurde vom Nutzer in dieser Arbeit ausdrücklich verlangt. „Vermutet“ = Begründung nicht dokumentiert, nur erschlossen.
 
 | Nr | Entscheidung | Begründung | Sicherheit | Folgen / Trade-offs |
 |---|---|---|---|---|
@@ -30,9 +30,10 @@ Stand: 2026-11-29. Es gibt kein Git; „belegt“ heißt: steht in einem Code-Ko
 | D24 | Zuschauer gelten als „belegt“ (`preparing`, `current`, Warteschlangen) | Prüfbericht Befund 2 | belegt | Ein Wiederholungsdruck ist erst nach dem Ende des laufenden Drucks möglich |
 | D25 | „Gesehen“ in zwei Schritten: `seen:first` schaut nur, `seen:mark` merkt nach erfolgreichem Druck; Schreiben alle 2 s, plus beim Beenden | Prüfbericht Befund 8 | belegt | NEW-Erkennung hängt nicht mehr vom Stempel-Schalter ab |
 | D26 | Testdaten-Ordner per `SP_USERDATA` | Auftrag „getrennter Datenordner“ | belegt (Nutzer) | Einzige Umgebungsvariable des Projekts |
-| D27 | Änderungen als einmalige Python-Patches in `tools/patches/` statt Git | kein Git vorhanden; Muster `assert count == 1` stellt eindeutige Anker sicher | **vermutet** (Begründung nicht dokumentiert) | Patches sind nicht wiederholbar; Historie nur über Dateizeiten |
+| D27 | Änderungen als einmalige Python-Patches in `tools/patches/` statt Git | zu der Zeit kein Git vorhanden; Muster `assert count == 1` stellt eindeutige Anker sicher | **vermutet** (Begründung nicht dokumentiert) | Patches sind nicht wiederholbar; Historie nur über Dateizeiten |
 | D28 | `control.html` wird aus `tools/control_body.html` plus dem Kopf von `worldrise\control.html` erzeugt | `tools/patches/mkctl.py` | Mechanismus belegt, **Grund vermutet** (gemeinsames Aussehen mit World Rise) | Abhängigkeit vom Nachbarprojekt; dort darf nichts geändert werden |
 | D29 | Der Nutzer entscheidet, wann gebaut wird („Bau“) | Auto-Memory vom 2026-11-22 | belegt | Keine Änderung/Baulauf ohne dieses Wort |
+| D30 | Öffentliches GitHub-Repository `mekidos/SpeedPrint_android`, Commit-Autor mit GitHub-Noreply-Adresse, MIT-Lizenz, Ausschlüsse per `.gitignore` | Ausdrücklicher Auftrag des Nutzers am 2026-11-29 (Name, „öffentlich“, Lizenz „ja“); Noreply-Adresse aus Datenschutzgründen gewählt (eigene Entscheidung, nicht verlangt) | Auftrag belegt, Noreply und Ausschlüsse eigene Wahl | Code ist öffentlich lesbar; `game.bundle.js` (erzeugt, 1,5 MB) ist eingecheckt und muss nach Änderungen an `src/` neu gebündelt und neu committet werden |
 
 ## Einschränkungen für künftige Änderungen (doppelt vorhandene Logik)
 1. **Optionsnamen** stehen an vier Stellen und müssen zusammen geändert werden: `opts` in `src/game.js`, die Elemente in `tools/control_body.html` (danach `control.html` erzeugen), `readOpts()` und der Ladecode in `control.js` sowie die Liste der `onchange`-Elemente (`'optHead', …` in `control.js`).

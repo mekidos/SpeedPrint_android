@@ -1,13 +1,19 @@
 # CHANGELOG – SpeedPrint Live
 
-Es gibt **kein Git** (gemessen) und keine Versionsgeschichte: `package.json` steht auf `0.1.0`, es gab nie eine zweite Version. Die Übersicht stützt sich auf Dateizeiten (Windows, lokale Uhr), die Patch-Skripte in `tools/patches/` (`p4`–`p13a`) und die Arbeitssitzungen. Daten sind Dateizeiten und können von echten Arbeitstagen abweichen. Neueste zuerst.
+Bis 2026-11-29 gab es **kein Git** (gemessen), seit dem Tag gibt es eines. Eine Versionsgeschichte gibt es nicht: `package.json` steht auf `0.1.0`, es gab nie eine zweite Version. Die Übersicht stützt sich auf Dateizeiten (Windows, lokale Uhr), die Patch-Skripte in `tools/patches/` (`p4`–`p13a`) und die Arbeitssitzungen. Daten sind Dateizeiten und können von echten Arbeitstagen abweichen. Neueste zuerst.
 
 ## Aktueller Zustand (Startpunkt)
 - Version: `0.1.0` (`package.json`).
 - Letzter Stand der Dateien: 2026-11-23 (`src/game.js`, `main.js`, `lib/*`, `tests/main.test.js`); Dokumentation: 2026-11-29.
-- Letzter Commit: **keiner** (kein Git).
+- Letzter Commit: `fed3cc3` „MIT-Lizenz ergänzt“ (2026-11-29), Branch `main`, auf GitHub gepusht: https://github.com/mekidos/SpeedPrint_android (öffentlich). Davor `abe1d65` (erster Commit).
 - Teststand (2026-11-29, gemessen): `npm test` 16 bestanden, 0 fehlgeschlagen; `npm run bundle` Ergebnis identisch mit `game.bundle.js` (1.550.256 Byte); Syntaxprüfung mit `node --check` ohne Fehler. Warteschlangentest `tools/gametest.js`: 11 Prüfungen am 2026-11-23 bestanden (heute nicht erneut).
 - Exe: `dist\SpeedPrintLive-win32-x64\SpeedPrintLive.exe`, am 2026-11-23 gebaut; `app.asar` war mit dem Quellstand bytegleich (damals geprüft). Echte TikTok-Verbindung und Bedienung der Einstellungsoberfläche per Hand: nicht geprüft.
+
+## 2026-11-29 – Dokumentation, Git, GitHub, Lizenz
+- Neue Dokumente: `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `RUNBOOK.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md`. Programmcode unverändert.
+- `git init`, `.gitignore` (`node_modules`, `dist`, `stats`, `preview`, `*.tmp`, `*.corrupt-*`), erster Commit `abe1d65` (63 Dateien). Autor auf `mekidos <mekidos@users.noreply.github.com>` gesetzt, damit keine private E-Mail im Verlauf steht.
+- Öffentliches GitHub-Repository `mekidos/SpeedPrint_android` angelegt (`gh repo create`), `main` gepusht.
+- `LICENSE` (MIT, Copyright 2026 mekidos) ergänzt, Commit `fed3cc3`, gepusht; `KNOWN_ISSUES.md` Punkt V3 als erledigt markiert.
 
 ## 2026-11-23 – Prüfbericht-Reparaturen (Patch `p13a.py`, `lib/`, `tests/`)
 Grundlage: `SpeedPrint-Live-Claude-Code.md` (acht Befunde).
@@ -41,6 +47,6 @@ Grundlage: `SpeedPrint-Live-Claude-Code.md` (acht Befunde).
 - Genauer Verlauf: **nicht rekonstruierbar** (keine Historie).
 
 ## Lücken und Hinweise
-- Es gibt keine Versionsnummern außer `0.1.0`.
+- Es gibt keine Versionsnummern außer `0.1.0` und keine Git-Tags.
 - Vor dem 2026-11-16 23:55 gibt es keine Spuren (Projektordner älteren Datums sind andere Apps).
 - Ob die World-Rise-Einstellungen beim ersten Start übernommen wurden (`importOldConfig`), ist nicht festgehalten.
