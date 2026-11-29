@@ -25,12 +25,30 @@ export function createPage(kind = 'normal') {
 export const tcol = (id, t) => { const v = Math.max(0, Math.min(65535, Math.round(t * 65535))); return `rgb(${id},${v >> 8},${v & 255})`; };
 export function cumLen(pts) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return c; }
 
-/** a line (or two at once) drawn by the head. style: {color, width, dash} */
+/**
+ * Several lines in one step are drawn one AFTER the other by the same head, which travels (without ink) from the
+ * end of one line to the start of the next. Returns the head path (all lines joined), its total length and for every
+ * line the distance the head has already travelled when it starts that line (the time of a pixel = distance / total).
+ */
+export function strokeTimeline(lines) {
+  const valid = lines.filter(l => l.length >= 2);
+  if (!valid.length) return { valid, path: lines[0] || [], total: 0, starts: [] };
+  const path = [], starts = []; let travelled = 0;
+  valid.forEach((pts, i) => {
+    if (i > 0) { const a = path[path.length - 1], b = pts[0]; travelled += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    starts.push(travelled);
+    travelled += cumLen(pts).at(-1);
+    for (const p of pts) path.push(p);
+  });
+  return { valid, path: valid.length === 1 ? valid[0] : path, total: travelled, starts };
+}
+
+/** one or more lines drawn by the head, one after the other. style: {color, width, dash} */
 export function stepStroke(page, lines, style, speed = SPEED.stroke) {
   const id = page.nextId++;
   const { ictx, tctx } = page;
-  for (const pts of lines) {
-    if (pts.length < 2) continue;
+  const tl = strokeTimeline(lines), T = tl.total || 1;
+  for (const [li, pts] of tl.valid.entries()) {
     ictx.save();
     ictx.strokeStyle = style.color; ictx.lineWidth = style.width * 1.18; ictx.lineCap = 'round'; ictx.lineJoin = 'round';
     if (style.dash) ictx.setLineDash(style.dash);
@@ -38,7 +56,7 @@ export function stepStroke(page, lines, style, speed = SPEED.stroke) {
     ictx.restore();
     // time: drawn on a scratch canvas; only fully covered pixels are taken over (edge pixels of a line are
     // blended by the browser and would carry wrong values)
-    const c = cumLen(pts), L = c[c.length - 1] || 1, pad = style.width + 8;
+    const c = cumLen(pts), pad = style.width + 8;
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     const x0 = Math.max(0, Math.floor(Math.min(...xs) - pad)), y0 = Math.max(0, Math.floor(Math.min(...ys) - pad));
     const w = Math.min(PW, Math.ceil(Math.max(...xs) + pad)) - x0, h = Math.min(PH, Math.ceil(Math.max(...ys) + pad)) - y0;
@@ -46,15 +64,14 @@ export function stepStroke(page, lines, style, speed = SPEED.stroke) {
     const tmp = canvas(w, h), k = tmp.getContext('2d', { willReadFrequently: true });
     k.translate(-x0, -y0); k.lineWidth = style.width + 7; k.lineCap = 'round';
     for (let i = 1; i < pts.length; i++) {
-      k.strokeStyle = tcol(id, c[i - 1] / L);
+      k.strokeStyle = tcol(id, (tl.starts[li] + c[i - 1]) / T);
       k.beginPath(); k.moveTo(pts[i - 1][0], pts[i - 1][1]); k.lineTo(pts[i][0], pts[i][1]); k.stroke();
     }
     const src = k.getImageData(0, 0, w, h).data, img = tctx.getImageData(x0, y0, w, h), d = img.data;
     for (let j = 0; j < src.length; j += 4) if (src[j + 3] === 255 && Math.abs(src[j] - id) <= 2) { d[j] = id; d[j + 1] = src[j + 1]; d[j + 2] = src[j + 2]; }
     tctx.putImageData(img, x0, y0);
   }
-  const head = lines[0], L = cumLen(head).at(-1);
-  return { id, kind: 'path', path: head, dur: Math.max(0.25, L / speed) };
+  return { id, kind: 'path', path: tl.path, dur: Math.max(0.25, tl.total / speed) };
 }
 
 /** something drawn on a scratch canvas (box x, y, w, h); timeAt(px, py) gives the moment 0..1 per pixel */

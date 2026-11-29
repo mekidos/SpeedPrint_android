@@ -1,5 +1,10 @@
 # CHANGELOG – SpeedPrint Live
 
+## 2026-11-30 – Rahmenstrich ohne Druckkopf behoben (Claude, Patch `p15a.py`)
+- Behoben: Bei mehreren Linien in einem Schritt erschienen alle gleichzeitig, der Kopf fuhr aber nur die erste ab (Strich auf der Gegenseite „aus dem Nichts“). Betroffen: Druckreihenfolge 5 (Rahmen und innerer Rahmen von unten nach beiden Seiten) und die gespiegelten Ranken/Schnörkel auf ganzseitigen Drucken (`ornateSteps`) in allen Reihenfolgen.
+- Neu `strokeTimeline()` in `src/printart.js`: die Linien werden nacheinander gezeichnet, der Kopfpfad enthält alle Linien (Leerfahrt dazwischen), die Zeit läuft über die Gesamtstrecke. Eine einzige Änderung in `stepStroke`.
+- Getestet: `npm test` 20 bestanden (4 neue in `tests/printart.test.js`); Vorher/Nachher-Aufnahme mitten im Rahmenschritt (Reihenfolge 5): Strich nur noch dort, wo der Kopf war; ein Doughnut-Druck (ganze Seite mit Ranken) lief ohne Fehler durch. Exe neu gebaut.
+
 ## 2026-11-29 – Texturen freigeben, Kopierfehler melden (Claude, Patch `p14a.py`)
 - Behoben: Alte Seiten gaben ihre zwei Grafik-Texturen nie frei (Grafikspeicher wuchs mit jeder Seite, gemessen: +2 Texturen pro Seite). Neu `scene.releasePage(page)`, aufgerufen im Papiervorschub (`feedPage`) für die Seite, die vom Streifen fällt. Gleichzeitig wird die Seite aus `cellOf` entfernt, das sie bisher samt ihrer beiden großen Leinwände im Arbeitsspeicher festhielt.
 - Eigene Bilder und Rahmen hinzufügen: Konnte eine Datei nicht kopiert werden, erscheint jetzt eine Meldung (vorher still verschluckt).

@@ -63,7 +63,7 @@ Fenstertitel **dürfen nie geändert werden**: „SpeedPrint Live Game“ (TikTo
 | `src/deluxe.js, mishaps.js, visitors.js` | Deluxe-Seiten, Druckfehler, Besucher |
 | `src/hud.js, layout.js, audio.js, clock.js` | Einblendungen, frei verschiebbare Einblendungen, Ton, anhaltbare Uhr |
 | `control.js`, `tools/control_body.html` → `control.html` | Einstellungsfenster (`control.html` wird **erzeugt**, siehe ARCHITECTURE) |
-| `tests/main.test.js` | 16 Tests |
+| `tests/main.test.js`, `tests/printart.test.js` | 20 Tests (16 + 4) |
 | `tools/` | Prüfwerkzeuge; `tools/patches/` = historische Einmal-Änderungsskripte (nicht wiederholbar) |
 | `preview/` | Screenshots der Entwicklung (nicht im Paket) |
 | `dist/` | Build-Ausgabe (nicht im Paket) |

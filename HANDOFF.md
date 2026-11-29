@@ -1,5 +1,13 @@
 # SpeedPrint Live – gemeinsame Übergabe
 
+Stand: 30.11.2026 · Claude · Strich ohne Druckkopf behoben (`stepStroke` mit mehreren Linien)
+
+- Geändert: `src/printart.js` (`strokeTimeline`, `stepStroke`), `tests/printart.test.js` (neu), `tools/patches/p15a.py`. Windows-Build neu gebaut.
+- Ursache: mehrere Linien in einem Schritt hatten dieselben Zeiten, der Kopf folgte nur der ersten. Betroffen: Druckreihenfolge 5 und Ranken auf ganzseitigen Drucken.
+- Geprüft: `npm test` 20 bestanden; Aufnahme mitten im Rahmenschritt vorher/nachher; Doughnut-Druck ohne Fehler. Nicht einzeln angesehen: Ranken mitten im Schritt.
+
+--- Davor (Claude, 29.11.) ---
+
 Stand: 29.11.2026 · Claude · Speicherleck behoben (Texturen), Kopierfehler gemeldet; Qwen-Fehlerbericht geprüft
 
 - Neuester Stand des Codes: Commit nach `1e8ef0c`. Der Windows-Build unter `dist/SpeedPrintLive-win32-x64/SpeedPrintLive.exe` ist neu gebaut (enthält Codex' Tabs und diese Änderungen).

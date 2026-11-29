@@ -44,7 +44,7 @@ Die Erzeugung benötigt World Rise nicht und verändert dessen Dateien nicht.
 
 ## Test
 ```
-npm test                       # = node --test tests/*.test.js ; geprüft: 16 Tests bestanden, 0 fehlgeschlagen, ~0,5 s
+npm test                       # = node --test tests/*.test.js ; geprüft am 2026-11-30: 20 Tests bestanden, 0 fehlgeschlagen, ~0,5 s
 ```
 Nicht `node --test tests` verwenden (gemessen: unter Node 24 „Cannot find module …\tests“).
 

@@ -89,6 +89,7 @@ Jede Seite (`createPage` in `src/printart.js`) hat zwei Leinwände (1024×1448 P
 - `ink`: wie die fertige Seite aussieht.
 - `time`: pro Pixel Rot = Schrittnummer (1…254, 255 = nie), Grün/Blau = Position im Schritt (16 Bit).
 Der Papier-Schattierer in `src/scene.js` zeigt ein Pixel, wenn `id + pos*0.999 ≤ uProg`. `game.js: runStep` bewegt den Druckkopf entlang `step.path` und setzt `scene.setProgress(slot, id + p)` im Gleichschritt. Folge: nichts erscheint, bevor der Kopf (oder die Stempeleinheit) dort war.
+Mehrere Linien in einem Schritt (`stepStroke([a, b])`) zeichnet der Kopf **nacheinander**: `strokeTimeline` verbindet sie zu einem Kopfpfad (mit Leerfahrt dazwischen), die Zeit eines Pixels ist die bisher zurückgelegte Strecke geteilt durch die Gesamtstrecke.
 `layoutTilted` legt gedrehte Drucke auf einer Hilfsseite an und dreht sie auf die echte Seite (Zeitbild ohne Glättung); `layoutFrame` rastert das Rahmenbild band-weise (`stepRaster`, 1900 px/s) und druckt danach das Profilbild in den Ausschnitt (`stepImage`).
 
 ### 4.5 Papiervorschub
@@ -163,6 +164,7 @@ Es gibt keinen Produktions-/Entwicklungsunterschied im Code außer dem Speichero
 | Bereich | Test | Stand |
 |---|---|---|
 | Speicherung (`lib/store.js`), Statistik (`lib/stats.js`), Verbindung (`lib/chat.js`), Gesehen (`lib/seen.js`) | `tests/main.test.js` (16 Tests) | gemessen: 16 bestanden, 0 fehlgeschlagen (2026-11-29, ~0,5 s) |
+| Zeitlinie der Striche (`strokeTimeline` in `src/printart.js`) | `tests/printart.test.js` (4 Tests) | gemessen: bestanden (2026-11-30) |
 | Warteschlange im Spiel (Rosen, doppelte Nachrichten, Streamwechsel) | `tools/gametest.js` (11 Prüfungen, braucht laufendes Programm) | gemessen am 2026-11-23: alle bestanden; am 2026-11-29 nicht erneut ausgeführt |
 | Druckbilder | Screenshot-Skripte `tools/tour.js`, `tools/variants.js`, `tools/feedshot.js`, `tools/frametest.js` | nur Augenprüfung, keine automatische Bewertung |
 | **Nicht getestet** | `src/scene.js`, `src/printart.js` (außer visuell), `src/hud.js`, `src/audio.js`, `control.js` (Oberfläche), IPC-Verdrahtung in `main.js` (z. B. `chat:start`), Anzeige der Warnmeldung, Ton, echte TikTok-Verbindung | |

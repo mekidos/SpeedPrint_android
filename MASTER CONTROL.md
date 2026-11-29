@@ -46,6 +46,13 @@ Niemand.
 
 ## Einträge (neueste oben)
 
+## 2026-11-30 – claude
+- Was geändert: Fehler „Strich erscheint auf der Gegenseite ohne Druckkopf“ behoben. Ursache: `stepStroke(page, [a, b], …)` gab beiden Linien dieselben Zeitwerte, der Kopf folgte nur `lines[0]`. Neu `strokeTimeline()` (Linien nacheinander, Kopfpfad über alle, Zeit = zurückgelegte Strecke / Gesamtstrecke). Betrifft Druckreihenfolge 5 (Rahmen, innerer Rahmen) und `ornateSteps` (Ranken, Schnörkel) auf ganzen Seiten.
+- Dateien: `src/printart.js`, `game.bundle.js` (erzeugt), `tests/printart.test.js` (neu), `tools/patches/p15a.py`, `CHANGELOG.md`, `KNOWN_ISSUES.md`, `ARCHITECTURE.md`, `PROJECT_CONTEXT.md`, `RUNBOOK.md`, `HANDOFF.md`.
+- Getestet: `npm test` 20 bestanden (4 neue). Aufnahme mitten im Rahmenschritt (Reihenfolge 5) vorher/nachher: Gegenstrich weg. Doughnut-Druck (ganze Seite) ohne Fehler. Nicht einzeln angesehen: die Ranken mitten im Schritt; die übrigen Reihenfolgen 1–4 nicht mit Bildern.
+- Offen / Hinweis für den Nächsten: Der Fehlerbericht kam als Text mit Vermutungen; Hypothesen B und C (Zeit nach Position, Schattierer `0.999`) waren falsch, die Ursache lag in `stepStroke`. Nutzer soll weiter beobachten, ob noch etwas „aus dem Nichts“ erscheint.
+- Commit: siehe `git log` (`[claude]`).
+
 ## 2026-11-29 – claude
 - Was geändert: Fehler aus dem Qwen-Bericht geprüft (10 Funde; Urteile in `KNOWN_ISSUES.md`). Behoben: (1) Grafik-Texturen und Arbeitsspeicher alter Seiten wurden nie freigegeben: `scene.releasePage()` in `src/scene.js`, Aufruf und Bereinigung von `cellOf` in `feedPage` (`src/game.js`); (3) Meldung, wenn Bilder/Rahmen nicht kopiert werden konnten (`main.js`, `warnUser`).
 - Dateien: `src/scene.js`, `src/game.js`, `main.js`, `game.bundle.js` (erzeugt), `tools/texturetest.js`, `tools/patches/p14a.py`, `KNOWN_ISSUES.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `HANDOFF.md`.

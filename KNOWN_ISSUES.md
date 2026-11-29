@@ -33,6 +33,9 @@ Qwen (Web-App, nur lesend) meldete 10 Funde; jeder wurde gegen den Code geprüft
 | 9 | Avatar-Cache ohne Ablaufzeit | Wunsch, kein Fehler; nicht behoben |
 | 10 | `readCfg()` liest jedes Mal von der Platte | Bekannt als F6 |
 
+### Behoben am 2026-11-30
+- Rahmenstriche/Ranken erschienen auf der Gegenseite, ohne dass der Druckkopf dort war (`stepStroke` mit mehreren Linien, `src/printart.js`). Behoben mit `strokeTimeline` (siehe CHANGELOG). Weitere Prüfung: nur Druckreihenfolge 5 und ein Doughnut-Druck wurden angesehen; die Ranken wurden nicht einzeln mitten im Schritt aufgenommen.
+
 ## Tote Reste / ungenutzte Teile
 | ID | Befund | Ort | Sicherheit |
 |---|---|---|---|
