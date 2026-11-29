@@ -1,5 +1,14 @@
 # CHANGELOG – SpeedPrint Live
 
+## 2026-11-29 – Einstellungs-Tabs und Blöcke (Codex)
+- SpeedPrint-Einstellungen in eigene Tabs und verschiebbare, umbenennbare, einklappbare Blöcke aufgeteilt; Tab-Anordnung, Blockgröße und Schriftgröße werden gespeichert. Bestehende Bedienelemente bleiben erhalten.
+- Einstellungsseite wird nun aus lokalen Vorlagen erzeugt. Windows-Build am normalen EXE-Pfad aktualisiert; 16 automatisierte Tests sowie Tab-, Verschiebe- und Speichertest mit isolierten Daten bestanden.
+
+## 2026-11-29 – Gemeinsame Übergabe für Codex und Claude Code
+
+- `AGENTS.md`, `CLAUDE.md` und `HANDOFF.md` eingerichtet. Beide Assistenten sollen den Projektstand zu Beginn selbstständig lesen und Änderungen sowie Builds für die Übergabe dokumentieren.
+- Keine Spieländerung, kein Build und kein Test in dieser Dokumentationsarbeit. Das gewünschte Tab- und Blocksystem ist noch offen.
+
 Bis 2026-11-29 gab es **kein Git** (gemessen), seit dem Tag gibt es eines. Eine Versionsgeschichte gibt es nicht: `package.json` steht auf `0.1.0`, es gab nie eine zweite Version. Die Übersicht stützt sich auf Dateizeiten (Windows, lokale Uhr), die Patch-Skripte in `tools/patches/` (`p4`–`p13a`) und die Arbeitssitzungen. Daten sind Dateizeiten und können von echten Arbeitstagen abweichen. Neueste zuerst.
 
 ## Aktueller Zustand (Startpunkt)

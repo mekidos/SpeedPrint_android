@@ -1,0 +1,28 @@
+body { display:block; padding:12px; overflow:auto; }
+#left, #right { display:none; }
+#settingsTabs { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+#settingsTabs button { margin:0; background:#303047; }
+#settingsTabs button.active { background:#395b9d; outline:1px solid #7594d5; }
+#settingsTabs .addTab { background:transparent; border:1px dashed #77778b; }
+#settingsGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:12px; }
+.settingsBlock { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.settingsBlock.wide { grid-column:1 / -1; }
+.settingsHeader { display:flex; gap:6px; align-items:center; padding:8px; cursor:grab; background:#252535; }
+.settingsHeader h2 { flex:1; min-width:40px; color:var(--text); overflow-wrap:anywhere; }
+.settingsHeader button { margin:0; padding:3px 7px; background:#34344d; }
+.settingsHeader input[type=range] { width:70px; }
+.settingsBody { padding:4px 12px 12px; overflow:auto; max-height:var(--block-height, none); font-size:var(--block-size, 13px); }
+.settingsBody label,.settingsBody .hint { font-size:inherit; }
+.settingsBlock.closed .settingsBody { display:none; }
+.settingsBlock.dragOver { outline:2px solid #7ca7ff; }
+.settingsBlock .sizeGrip { padding:3px 10px; color:var(--muted); text-align:right; cursor:ns-resize; user-select:none; }
+.settingsBlock.closed .sizeGrip { display:none; }
+#settingsGrid .card { padding:0; border:0; }
+#viewCard { min-height:220px; }
+#chatLog { min-height:160px; }
+@media(max-width:800px) { #settingsGrid { grid-template-columns:1fr; } .settingsBlock.wide { grid-column:auto; } }
+
+.nameOverlay { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:#000a; }
+.nameForm { width:min(400px,90vw); padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+.nameForm label { margin:0 0 12px; }
+.nameForm input { margin-top:6px; }

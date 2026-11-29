@@ -4,22 +4,6 @@ let cfg = {};
 const cfgReady = api.loadConfig().then(c => { cfg = c || {}; return cfg; });
 
 // ================= foldable, movable sections =================
-const left = $('left');
-function saveOrder() { api.saveConfig({ panelOrder: [...left.querySelectorAll('.panel')].map(p => p.dataset.id) }); }
-left.querySelectorAll('.panel').forEach(p => {
-  p.querySelector('header').onclick = e => {
-    const mv = e.target.closest('button[data-mv]');
-    if (!mv) { p.classList.toggle('closed'); return; }
-    const dir = parseInt(mv.dataset.mv, 10);
-    if (dir < 0 && p.previousElementSibling && p.previousElementSibling.classList.contains('panel')) left.insertBefore(p, p.previousElementSibling);
-    else if (dir > 0 && p.nextElementSibling) left.insertBefore(p.nextElementSibling, p);
-    saveOrder();
-  };
-});
-cfgReady.then(c => {
-  if (Array.isArray(c.panelOrder)) for (const id of c.panelOrder) { const p = left.querySelector('.panel[data-id="' + id + '"]'); if (p) left.appendChild(p); }
-});
-
 // ================= chat log =================
 let tid = 0, cRecv = 0;
 const entries = new Map();

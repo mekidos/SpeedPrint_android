@@ -36,12 +36,11 @@ npm run pack        # bundle + electron-packager -> dist\SpeedPrintLive-win32-x6
 `pack` schließt `tools`, `tests`, `src`, `dist`, `preview`, `stats` vom Paket aus (Regex im Skript). Das Paket liegt als `resources\app.asar` (gemessen: 41.224 KB). Prüfen, ob das Paket die aktuelle Fassung enthält: asar entpacken (`npx @electron/asar extract dist\SpeedPrintLive-win32-x64\resources\app.asar <Ordner>`) und mit `cmp` gegen `main.js`, `control.js`, `preload.js`, `game.bundle.js`, `lib\*.js` vergleichen (geprüft am 2026-11-23: bytegleich).
 
 ### Einstellungsfenster neu erzeugen
-`control.html` entsteht aus `tools/control_body.html` und dem Kopf (CSS) von `..\worldrise\control.html`:
+`control.html` entsteht aus dem lokalen Kopf `tools/control_head.html` und `tools/control_body.html`. Das Tab-/Blocksystem liegt in `settings-layout.js` und `settings-layout.css`; Anordnung und Darstellung werden in `settingsWorkspace` in der bestehenden Konfiguration gespeichert. Erzeugen im Projektordner:
 ```
-cd ..
-python speedprint/tools/patches/mkctl.py
+python tools/patches/mkctl.py
 ```
-Muss im **übergeordneten** Ordner `TIK TOK LIVE GAME` laufen (gemessen: sonst `FileNotFoundError`). Der Befehl wurde in dieser Arbeit mehrfach ausgeführt. Er liest eine Datei der App `worldrise`, die nicht verändert werden darf.
+Die Erzeugung benötigt World Rise nicht und verändert dessen Dateien nicht.
 
 ## Test
 ```
@@ -84,7 +83,7 @@ Weitere Variablen liest der Code nicht (gesucht: `process.env` in `main.js`, `li
 | `ECONNREFUSED 127.0.0.1:9333` in den Skripten | Programm läuft nicht oder ohne `--remote-debugging-port=9333` | mit Prüfport starten, ein paar Sekunden warten |
 | `node --test tests` → „Cannot find module“ | Node 24 behandelt den Ordner als Modul | `npm test` benutzen (Muster `tests/*.test.js`) |
 | `esbuild`: „The symbol "frames" has already been declared“ (Beispiel) | doppelter Name im selben Modul `src/game.js` | anderen Namen wählen (gemessen) |
-| `FileNotFoundError` bei `mkctl.py` | im falschen Ordner gestartet | im Ordner über `speedprint` starten (gemessen) |
+| Änderungen am Kopf oder am Inhalt fehlen | `control.html` nicht neu erzeugt | `python tools/patches/mkctl.py` ausführen |
 | Änderung in `src/` wirkt nicht | `game.bundle.js` nicht neu erzeugt | `npm run bundle` |
 | Änderung in `control.html` verschwindet | `control.html` wird erzeugt | in `tools/control_body.html` ändern und neu erzeugen |
 | Meldung „Die Datei … war beschädigt …“ im Einstellungsfenster | JSON-Datei war unlesbar; Kopie liegt als `…corrupt-<Zeit>` daneben | Datei prüfen; ggf. die Sicherung `.bak` bzw. die `.corrupt-…` Datei zurückkopieren |
