@@ -33280,6 +33280,13 @@ void main() {
     function setPages(list) {
       for (let i = 0; i < 4; i++) bindPage(i, list[i] || null);
     }
+    function releasePage(page) {
+      if (!page || !page.inkTex) return;
+      if (slots.some((sl) => sl.page === page)) return;
+      page.inkTex.dispose();
+      page.timeTex.dispose();
+      page.inkTex = page.timeTex = null;
+    }
     function setProgress(i, v) {
       slots[i].mesh.material.userData.u.uProg.value = v;
     }
@@ -33781,6 +33788,7 @@ void main() {
       setPages,
       setProgress,
       refreshTextures,
+      releasePage,
       setHead,
       setInk,
       setVideo: setVideo2,
@@ -35938,10 +35946,15 @@ void main() {
       sfx("feed");
       await run(0.22, 1, 1.15);
     } else await run(0, 1, 1.4);
+    const dropped = strip[3];
     strip = [createPage(), strip[0], strip[1], strip[2]];
     scene.setFeed(0);
     showStrip();
     scene.setProgress(1, 0);
+    if (dropped) {
+      for (const [uid, c] of cellOf) if (c.page === dropped) cellOf.delete(uid);
+      scene.releasePage(dropped);
+    }
     used = 0;
     if (willBurn && strip[2]) await paperFire();
   }

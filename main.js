@@ -26,7 +26,8 @@ function toGame(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(
 // damaged files are reported, kept and restored from their backup (see lib/store.js)
 const pendingWarn = [];
 function flushWarn() { if (ctlWin && !ctlWin.isDestroyed() && !ctlWin.webContents.isLoading()) while (pendingWarn.length) ctlWin.webContents.send('warn', pendingWarn.shift()); }
-store.setWarn(m => { console.error(m); pendingWarn.push(m); flushWarn(); });
+const warnUser = m => { console.error(m); pendingWarn.push(m); flushWarn(); };
+store.setWarn(warnUser);
 const isObj = d => d && typeof d === 'object' && !Array.isArray(d);
 function readCfg() { return store.readJson(cfgFile(), { validate: isObj }).data || {}; }
 function writeCfg(patch) { store.writeJson(cfgFile(), { ...readCfg(), ...patch }, 2); }
@@ -131,7 +132,9 @@ const ownList = () => { try { return fs.readdirSync(ownDir()).filter(f => /\.(pn
 ipcMain.handle('own:list', () => ownList());
 ipcMain.handle('own:add', async () => {
   const r = await dialog.showOpenDialog(ctlWin, { filters: [{ name: 'Bilder', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }], properties: ['openFile', 'multiSelections'] });
-  if (!r.canceled) for (const f of r.filePaths) { try { let n = path.basename(f), k = 1; while (fs.existsSync(path.join(ownDir(), n))) n = (k++) + '_' + path.basename(f); fs.copyFileSync(f, path.join(ownDir(), n)); } catch {} }
+  const failed = [];
+  if (!r.canceled) for (const f of r.filePaths) { try { let n = path.basename(f), k = 1; while (fs.existsSync(path.join(ownDir(), n))) n = (k++) + '_' + path.basename(f); fs.copyFileSync(f, path.join(ownDir(), n)); } catch (e) { console.error(e); failed.push(path.basename(f)); } }
+  if (failed.length) warnUser('Diese Dateien konnten nicht kopiert werden (gesperrt, kein Zugriff oder Speicher voll?): ' + failed.join(', '));
   const l = ownList(); toGame('ctl', { type: 'ownChanged' }); return l;
 });
 ipcMain.handle('own:clear', () => { for (const f of ownList()) { try { fs.unlinkSync(path.join(ownDir(), f)); } catch {} } toGame('ctl', { type: 'ownChanged' }); return []; });
@@ -149,7 +152,9 @@ const frSave = m => { try { store.writeJson(path.join(frDir(), 'frames.json'), m
 ipcMain.handle('frames:list', () => frList());
 ipcMain.handle('frames:add', async () => {
   const r = await dialog.showOpenDialog(ctlWin, { filters: [{ name: 'Bilder', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }], properties: ['openFile', 'multiSelections'] });
-  if (!r.canceled) for (const f of r.filePaths) { try { let n = path.basename(f), k = 1; while (fs.existsSync(path.join(frDir(), n))) n = (k++) + '_' + path.basename(f); fs.copyFileSync(f, path.join(frDir(), n)); } catch {} }
+  const failed = [];
+  if (!r.canceled) for (const f of r.filePaths) { try { let n = path.basename(f), k = 1; while (fs.existsSync(path.join(frDir(), n))) n = (k++) + '_' + path.basename(f); fs.copyFileSync(f, path.join(frDir(), n)); } catch (e) { console.error(e); failed.push(path.basename(f)); } }
+  if (failed.length) warnUser('Diese Dateien konnten nicht kopiert werden (gesperrt, kein Zugriff oder Speicher voll?): ' + failed.join(', '));
   toGame('ctl', { type: 'framesChanged' }); return frList();
 });
 ipcMain.handle('frames:remove', (_e, name) => {

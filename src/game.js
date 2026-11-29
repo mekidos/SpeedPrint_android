@@ -438,8 +438,13 @@ async function feedPage() {
     sfx('feed');
     await run(0.22, 1, 1.15);
   } else await run(0, 1, 1.4);
+  const dropped = strip[3];            // falls off the end of the paper strip
   strip = [createPage(), strip[0], strip[1], strip[2]];
   scene.setFeed(0); showStrip(); scene.setProgress(1, 0);
+  if (dropped) {                       // free its graphics memory and the two big canvases (cellOf kept the page alive)
+    for (const [uid, c] of cellOf) if (c.page === dropped) cellOf.delete(uid);
+    scene.releasePage(dropped);
+  }
   used = 0;
   if (willBurn && strip[2]) await paperFire();
 }

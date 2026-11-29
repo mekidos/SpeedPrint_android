@@ -434,6 +434,13 @@ export function createScene(canvas) {
   }
   /** pages: [next, current, done, done-before] */
   function setPages(list) { for (let i = 0; i < 4; i++) bindPage(i, list[i] || null); }
+  /** a page left the paper strip for good: give its two textures back to the graphics memory (three.js never does that by itself) */
+  function releasePage(page) {
+    if (!page || !page.inkTex) return;
+    if (slots.some(sl => sl.page === page)) return;          // still bound to a slot: not yet
+    page.inkTex.dispose(); page.timeTex.dispose();
+    page.inkTex = page.timeTex = null;
+  }
   function setProgress(i, v) { slots[i].mesh.material.userData.u.uProg.value = v; }
   function refreshTextures() {
     for (const s of slots) { const p = s.page; if (p && p.inkTex && p.texVer !== p.version) { p.inkTex.needsUpdate = true; p.timeTex.needsUpdate = true; p.texVer = p.version; } }
@@ -768,7 +775,7 @@ export function createScene(canvas) {
 
   return {
     setView, get view() { return view; },
-    renderer, frame, render, setPages, setProgress, refreshTextures, setHead, setInk, setVideo, placeVideo, pageToWorld,
+    renderer, frame, render, setPages, setProgress, refreshTextures, releasePage, setHead, setInk, setVideo, placeVideo, pageToWorld,
     get headAt() { return headAt; },
     setFeed(f) { feed = f; },
     glowEdge(v) { edgeGlow = Math.max(edgeGlow, v); },

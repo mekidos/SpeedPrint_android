@@ -18,6 +18,21 @@ Repository: https://github.com/mekidos/SpeedPrint_android (öffentlich). Backlog
 | K10 | Ein Zuschauer, der mit **abgeschaltetem** NEW-Stempel gedruckt wurde, gilt jetzt als „gesehen“. Bereits gedruckte Zuschauer **vor** dem 2026-11-23 sind nur erfasst, wenn sie damals den Stempel aktiv hatten. | `lib/seen.js`, `src/game.js` | gelesen |
 | K11 | Das Warten auf Alarm (Papierstau 90 s, Tinte 60 s) ist fest eingebaut; der Druck geht danach ohne Reparatur weiter. | `src/game.js: feedPage, inkEmpty` | gelesen |
 
+### Prüfung des Qwen-Berichts (2026-11-29)
+Qwen (Web-App, nur lesend) meldete 10 Funde; jeder wurde gegen den Code geprüft.
+| Nr | Befund | Urteil |
+|---|---|---|
+| 1 | Grafik-Texturen alter Seiten werden nie freigegeben (`src/scene.js`, `bindPage`) | **Bestätigt (gemessen), behoben** am 2026-11-29 (`releasePage`). Qwens Korrekturvorschlag war falsch (Texturen hängen an der Seite, nicht am Slot). Ursache zusätzlich: `cellOf` hielt alte Seiten im Arbeitsspeicher fest, ebenfalls behoben. |
+| 2 | `todayCount()` abhängig von der Systemsprache | **Widerlegt:** `toDateString()` ist sprachunabhängig (gemessen: „Mon Jan 01 2024“) |
+| 3 | `own:add`/`frames:add` verschlucken Kopierfehler | Bestätigt, **behoben** (Meldung im Einstellungsfenster) |
+| 4 | NaN durch `normalize()` im Schlauch (`inkSwap` 3) | **Widerlegt:** `normalize()` in three.js teilt bei Länge 0 durch 1; die Schlauchenden liegen nie aufeinander |
+| 5 | `statsDir()` prüft den Ausweichordner nicht | Bestätigt, sehr klein, nicht behoben (Schreiben ist in `try/catch`) |
+| 6 | `flush()` doppelt beim Beenden (`window-all-closed` und `before-quit`) | Bestätigt, harmlos, nicht behoben |
+| 7 | `real.gifts` wächst im Stream | Vernachlässigbar (~1 MB nach 8 h, Schätzung). **Qwens Vorschlag (Leeren nach `flush`) wäre schädlich:** `flush` schreibt den ganzen Stand der Sitzung, die Geschenke gingen aus der Datei verloren. |
+| 8 | Musikpfad aus `config.json` nicht eingeschränkt | Kein echtes Risiko (lokale App, die Datei schreibt nur das Programm), kein Handlungsbedarf |
+| 9 | Avatar-Cache ohne Ablaufzeit | Wunsch, kein Fehler; nicht behoben |
+| 10 | `readCfg()` liest jedes Mal von der Platte | Bekannt als F6 |
+
 ## Tote Reste / ungenutzte Teile
 | ID | Befund | Ort | Sicherheit |
 |---|---|---|---|

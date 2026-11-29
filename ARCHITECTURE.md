@@ -92,6 +92,7 @@ Der Papier-Schattierer in `src/scene.js` zeigt ein Pixel, wenn `id + pos*0.999 �
 `layoutTilted` legt gedrehte Drucke auf einer Hilfsseite an und dreht sie auf die echte Seite (Zeitbild ohne Glättung); `layoutFrame` rastert das Rahmenbild band-weise (`stepRaster`, 1900 px/s) und druckt danach das Profilbild in den Ausschnitt (`stepImage`).
 
 ### 4.5 Papiervorschub
+(Seit 2026-11-29: die Seite, die hinten vom Streifen fällt, wird freigegeben: `scene.releasePage(page)` gibt ihre zwei Texturen zurück, und der Eintrag in `cellOf` wird gelöscht.)
 `feedPage()`: Kopf nach oben, optional Stau (`jamChance`, Alarm „FIX“) oder Papierfeuer, `scene.setFeed(0…1)`, dann Rotation von `strip` (`[neu, neu, …]`, `createPage()` vorn). Der Papierstreifen in `scene.js` besteht aus 5 Slots (4 gebundene Seiten + 1 leere dahinter); der Pfad beginnt 9 Einheiten hinter der Druckerfront, damit beim Vorschub nie ein Papierende sichtbar wird.
 
 ### 4.6 Statistik

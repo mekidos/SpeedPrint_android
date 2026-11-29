@@ -1,5 +1,11 @@
 # CHANGELOG – SpeedPrint Live
 
+## 2026-11-29 – Texturen freigeben, Kopierfehler melden (Claude, Patch `p14a.py`)
+- Behoben: Alte Seiten gaben ihre zwei Grafik-Texturen nie frei (Grafikspeicher wuchs mit jeder Seite, gemessen: +2 Texturen pro Seite). Neu `scene.releasePage(page)`, aufgerufen im Papiervorschub (`feedPage`) für die Seite, die vom Streifen fällt. Gleichzeitig wird die Seite aus `cellOf` entfernt, das sie bisher samt ihrer beiden großen Leinwände im Arbeitsspeicher festhielt.
+- Eigene Bilder und Rahmen hinzufügen: Konnte eine Datei nicht kopiert werden, erscheint jetzt eine Meldung (vorher still verschluckt).
+- Anlass: Fehlerbericht von Qwen (Web-App, nur lesend). Von zehn Funden bestätigt: Nr. 1 (gemessen), Nr. 3, 5, 6 (klein); widerlegt: Nr. 2, 4, 7 (Vorschlag schädlich), 8, 9 kein Handlungsbedarf, Nr. 10 bekannt (F6). Siehe `KNOWN_ISSUES.md`.
+- Neu: `tools/texturetest.js` (Textur-Zähler im laufenden Programm). Getestet: `npm test` 16 bestanden; `tools/texturetest.js 40`: Texturen 15 → 20 und danach gleichbleibend (vorher stetig wachsend); `tools/gametest.js` 11 Prüfungen bestanden. Exe neu gebaut.
+
 ## 2026-11-29 – Einstellungs-Tabs und Blöcke (Codex)
 - SpeedPrint-Einstellungen in eigene Tabs und verschiebbare, umbenennbare, einklappbare Blöcke aufgeteilt; Tab-Anordnung, Blockgröße und Schriftgröße werden gespeichert. Bestehende Bedienelemente bleiben erhalten.
 - Einstellungsseite wird nun aus lokalen Vorlagen erzeugt. Windows-Build am normalen EXE-Pfad aktualisiert; 16 automatisierte Tests sowie Tab-, Verschiebe- und Speichertest mit isolierten Daten bestanden.

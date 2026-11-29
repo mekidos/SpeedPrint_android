@@ -46,6 +46,13 @@ Niemand.
 
 ## Einträge (neueste oben)
 
+## 2026-11-29 – claude
+- Was geändert: Fehler aus dem Qwen-Bericht geprüft (10 Funde; Urteile in `KNOWN_ISSUES.md`). Behoben: (1) Grafik-Texturen und Arbeitsspeicher alter Seiten wurden nie freigegeben: `scene.releasePage()` in `src/scene.js`, Aufruf und Bereinigung von `cellOf` in `feedPage` (`src/game.js`); (3) Meldung, wenn Bilder/Rahmen nicht kopiert werden konnten (`main.js`, `warnUser`).
+- Dateien: `src/scene.js`, `src/game.js`, `main.js`, `game.bundle.js` (erzeugt), `tools/texturetest.js`, `tools/patches/p14a.py`, `KNOWN_ISSUES.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `HANDOFF.md`.
+- Getestet: `npm test` 16 bestanden; `node tools/texturetest.js 40`: Texturen 15 → 20, danach gleichbleibend (vorher +2 pro Seite, gemessen); `node tools/gametest.js` 11 bestanden. Exe neu gebaut. Nicht geprüft: Meldung bei Kopierfehlern in der echten Oberfläche; Verhalten über Stunden.
+- Offen / Hinweis für den Nächsten: Qwen-Funde 5, 6, 9 bewusst nicht behoben (klein). Qwen kann in der Web-App nur lesen und nichts testen: Funde immer gegen den Code prüfen (zwei von zehn waren falsch, einer hätte Schaden angerichtet).
+- Commit: siehe `git log` (`[claude]`).
+
 ## 2026-11-29 – claude (Commit der Codex-Arbeit)
 - Was geändert: Die nicht eingecheckte Arbeit von Codex (Einstellungs-Tabs und -Blöcke: `settings-layout.js`, `settings-layout.css`, `tools/control_head.html`, `control.js`, `control.html`, `tools/patches/mkctl.py`, `HANDOFF.md`, `CHANGELOG.md`, `RUNBOOK.md`) wurde auf Anweisung des Nutzers eingecheckt. Inhaltlich nichts verändert.
 - Getestet: `npm test` 16 bestanden; `node --check` für `control.js` und `settings-layout.js` ohne Fehler. Die Oberfläche selbst wurde von mir nicht bedient.
