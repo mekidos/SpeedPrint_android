@@ -46,6 +46,12 @@ Niemand.
 
 ## Einträge (neueste oben)
 
+## 2026-11-29 – claude (Commit der Codex-Arbeit)
+- Was geändert: Die nicht eingecheckte Arbeit von Codex (Einstellungs-Tabs und -Blöcke: `settings-layout.js`, `settings-layout.css`, `tools/control_head.html`, `control.js`, `control.html`, `tools/patches/mkctl.py`, `HANDOFF.md`, `CHANGELOG.md`, `RUNBOOK.md`) wurde auf Anweisung des Nutzers eingecheckt. Inhaltlich nichts verändert.
+- Getestet: `npm test` 16 bestanden; `node --check` für `control.js` und `settings-layout.js` ohne Fehler. Die Oberfläche selbst wurde von mir nicht bedient.
+- Offen / Hinweis für den Nächsten: Der Eintrag von Codex unten nennt „nicht committet“. Er ist seit Commit `776c6ee` überholt.
+- Commit: `776c6ee` (Autor-Präfix `[codex]`, eingecheckt von Claude).
+
 ## 2026-11-29 – claude (Korrektur)
 - Was geändert: Beim Anlegen dieser Datei, von `CLAUDE.md` und `AGENTS.md` habe ich **bereits vorhandene Dateien von Codex versehentlich überschrieben** (sie lagen nicht in Git, der alte Wortlaut ist weg). Wiederhergestellt aus `HANDOFF.md`/`CHANGELOG.md`: Pflicht, Übergabe und Changelog zu lesen und nach Änderungen/Builds zu aktualisieren; Codewort „Bau“; Commit/Push nur auf ausdrückliche Anweisung. Ob in der alten `MASTER CONTROL.md` weitere Einträge standen, ist unbekannt.
 - Dateien: `MASTER CONTROL.md`, `CLAUDE.md`, `AGENTS.md`.
